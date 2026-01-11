@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Document Intelligence Platform</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #e8f1ff, #ffffff);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card {
+            background: #ffffff;
+            padding: 40px;
+            width: 420px;
+            border-radius: 14px;
+            box-shadow: 0 12px 30px rgba(0, 64, 128, 0.15);
+            text-align: center;
+        }
+
+        h1 {
+            color: #0b5ed7;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #555;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px dashed #0b5ed7;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-bottom: 25px;
+        }
+
+        button {
+            width: 100%;
+            background: #0b5ed7;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #084298;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Document Intelligence</h1>
+    <p>Upload a document to extract and understand its information</p>
+
+    <form action="/upload" method="POST" enctype="multipart/form-data">
+        <input type="file" name="file" required>
+        <button type="submit">Upload & Analyze</button>
+    </form>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Extraction Result</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f4f8ff;
+            color: #222;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 30px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            color: #0b5ed7;
+            margin-bottom: 5px;
+        }
+
+        .doc-type {
+            color: #555;
+            font-size: 15px;
+        }
+
+        /* -------- TABLE -------- */
+        .table-card {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 64, 128, 0.12);
+            margin-bottom: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #0b5ed7;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* -------- PDF PREVIEW -------- */
+        .preview-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 64, 128, 0.12);
+            padding: 15px;
+            margin-bottom: 30px;
+        }
+
+        iframe {
+            width: 100%;
+            height: 700px;
+            border: none;
+            border-radius: 8px;
+        }
+
+        /* -------- UPLOAD AGAIN -------- */
+        .upload-again {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 64, 128, 0.12);
+            text-align: center;
+        }
+
+        .upload-again input[type="file"] {
+            margin-top: 15px;
+            margin-bottom: 20px;
+        }
+
+        .upload-again button {
+            background: #0b5ed7;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .upload-again button:hover {
+            background: #084298;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1>Extraction Result</h1>
+        <div class="doc-type">
+            Document Type: <strong>{{ document_type }}</strong>
+        </div>
+    </div>
+
+    <!-- EXTRACTED DATA TABLE -->
+    <div class="table-card">
+        <h3>Extracted Information</h3>
+
+        {% if structured_data %}
+        <table>
+            <tr>
+                <th>Field</th>
+                <th>Value</th>
+            </tr>
+            {% for key, value in structured_data.items() %}
+            <tr>
+                <td>{{ key }}</td>
+                <td>{{ value }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+            <p>No structured data extracted.</p>
+        {% endif %}
+    </div>
+
+    <!-- PDF PREVIEW -->
+    <div class="preview-card">
+        <h3>Document Preview</h3>
+        <iframe src="{{ url_for('uploaded_file', filename=file_name) }}"></iframe>
+    </div>
+
+    <!-- UPLOAD AGAIN -->
+    <div class="upload-again">
+        <h3>Upload Another Document</h3>
+        <form action="/upload" method="POST" enctype="multipart/form-data">
+            <input type="file" name="file" required>
+            <br>
+            <button type="submit">Upload & Analyze</button>
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>
